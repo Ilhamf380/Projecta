@@ -10,25 +10,33 @@ use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
+    /**
+     * Seeder ini idempoten (aman dijalankan berulang kali), sehingga dapat
+     * dipakai sebagai pre-deploy command di hosting tanpa menggandakan data.
+     */
     public function run(): void
     {
-        Admin::create([
-            'nama_lengkap' => 'Admin PT Ariesta Pratama',
-            'email' => 'admin@projekta.id',
-            'id_perusahaan' => 'PT-001',
-            'no_whatsapp' => '081234567890',
-            'password' => Hash::make('admin12345'),
-            'status_verifikasi' => Admin::TERVERIFIKASI,
-        ]);
+        Admin::firstOrCreate(
+            ['email' => 'admin@projekta.id'],
+            [
+                'nama_lengkap' => 'Admin PT Ariesta Pratama',
+                'id_perusahaan' => 'PT-001',
+                'no_whatsapp' => '081234567890',
+                'password' => Hash::make('admin12345'),
+                'status_verifikasi' => Admin::TERVERIFIKASI,
+            ]
+        );
 
-        Pelanggan::create([
-            'nama_lengkap' => 'Bapak Sudirman',
-            'email' => 'pelanggan@contoh.com',
-            'no_whatsapp' => '081234567890',
-            'perusahaan' => 'PT Sudirman Jaya',
-            'alamat' => 'Palembang, Sumatera Selatan',
-            'password' => Hash::make('pelanggan123'),
-        ]);
+        Pelanggan::firstOrCreate(
+            ['email' => 'pelanggan@contoh.com'],
+            [
+                'nama_lengkap' => 'Bapak Sudirman',
+                'no_whatsapp' => '081234567890',
+                'perusahaan' => 'PT Sudirman Jaya',
+                'alamat' => 'Palembang, Sumatera Selatan',
+                'password' => Hash::make('pelanggan123'),
+            ]
+        );
 
         // Data contoh sesuai desain Figma PROJEKTA.
         $alat = [
@@ -56,7 +64,10 @@ class DatabaseSeeder extends Seeder
         ];
 
         foreach ($alat as $a) {
-            AlatBerat::create($a + ['status_ketersediaan' => $a['stok'] > 0 ? 'Tersedia' : 'Tidak Tersedia']);
+            AlatBerat::firstOrCreate(
+                ['nama_alat' => $a['nama_alat']],
+                $a + ['status_ketersediaan' => $a['stok'] > 0 ? 'Tersedia' : 'Tidak Tersedia']
+            );
         }
     }
 }
