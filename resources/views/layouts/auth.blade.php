@@ -7,15 +7,15 @@
     <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
     <link rel="icon" type="image/png" href="{{ asset('images/logo-projekta-ikon.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('images/logo-projekta-ikon.png') }}">
-    <link rel="stylesheet" href="{{ asset('css/projekta.css') }}?v=4">
-    <script src="{{ asset('js/projekta.js') }}?v=4" defer></script>
+    <link rel="stylesheet" href="{{ asset('css/projekta.css') }}?v=5">
+    <script src="{{ asset('js/projekta.js') }}?v=5" defer></script>
 </head>
 <body class="halaman-auth">
 <div class="auth">
     <aside class="auth-side">
-        <a href="{{ route('pilih.peran') }}" class="brand-auth" aria-label="PROJEKTA — Manajemen Proyek &amp; Aset">
+        <a href="{{ route('pilih.peran') }}" class="brand-auth" aria-label="PROJEKTA â€” Manajemen Proyek &amp; Aset">
             <span class="brand-logo">
-                <img src="{{ asset('images/logo-projekta.png') }}" alt="Logo PROJEKTA — Manajemen Proyek &amp; Aset">
+                <img src="{{ asset('images/logo-projekta.png') }}" alt="Logo PROJEKTA â€” Manajemen Proyek &amp; Aset">
             </span>
         </a>
 
@@ -46,7 +46,7 @@
         <div class="auth-isi @yield('kelas_isi')">
             <div class="brand-mobile">
                 <span class="brand-logo">
-                    <img src="{{ asset('images/logo-projekta.png') }}" alt="Logo PROJEKTA — Manajemen Proyek &amp; Aset">
+                    <img src="{{ asset('images/logo-projekta.png') }}" alt="Logo PROJEKTA â€” Manajemen Proyek &amp; Aset">
                 </span>
             </div>
 
