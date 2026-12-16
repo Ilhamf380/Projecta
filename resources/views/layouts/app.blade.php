@@ -8,17 +8,18 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('judul', 'PROJEKTA') | PROJEKTA</title>
-    <link rel="stylesheet" href="{{ asset('css/projekta.css') }}?v=3">
-    <script src="{{ asset('js/projekta.js') }}?v=3" defer></script>
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
+    <link rel="icon" type="image/png" href="{{ asset('images/logo-projekta-ikon.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/logo-projekta-ikon.png') }}">
+    <link rel="stylesheet" href="{{ asset('css/projekta.css') }}?v=4">
+    <script src="{{ asset('js/projekta.js') }}?v=4" defer></script>
 </head>
 <body class="halaman-app {{ $adalahAdmin ? 'peran-admin' : 'peran-pelanggan' }} @yield('kelas_body')">
 <div class="shell">
     <aside class="sidebar">
-        <a href="{{ $adalahAdmin ? route('admin.beranda') : route('pelanggan.beranda') }}" class="brand-side">
-            <span class="brand-logo"><x-ikon nama="excavator" :ukuran="24"/></span>
-            <span class="brand-teks">
-                <strong>PROJEKTA</strong>
-                <small>SISTEM MANAJEMEN PERUSAHAAN</small>
+        <a href="{{ $adalahAdmin ? route('admin.beranda') : route('pelanggan.beranda') }}" class="brand-side" aria-label="PROJEKTA — Manajemen Proyek &amp; Aset">
+            <span class="brand-logo">
+                <img src="{{ asset('images/logo-projekta.png') }}" alt="Logo PROJEKTA — Manajemen Proyek &amp; Aset">
             </span>
         </a>
 

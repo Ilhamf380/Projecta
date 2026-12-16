@@ -83,34 +83,18 @@ img {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    background: var(--accent);
-    color: #1a2233;
+    background: #fff;
+    border-radius: 14px;
+    padding: 10px 12px;
+    box-shadow: 0 10px 28px rgba(3, 10, 24, 0.28);
     flex-shrink: 0;
+    line-height: 0;
 }
 
-.brand-teks {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.1;
-}
-
-.brand-teks strong {
-    font-size: 20px;
-    font-weight: 800;
-    letter-spacing: 0.01em;
-    color: #fff;
-}
-
-.brand-teks small {
-    margin-top: 3px;
-    font-size: 8px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    color: var(--accent);
-    text-transform: uppercase;
+.brand-logo img {
+    display: block;
+    width: 100%;
+    height: auto;
 }
 
 /* ============================================================
@@ -143,25 +127,16 @@ body.halaman-auth {
 
 .brand-auth {
     display: inline-flex;
-    align-items: center;
-    gap: 14px;
     align-self: flex-start;
+    max-width: 100%;
     color: inherit;
 }
 
 .brand-auth .brand-logo {
-    width: 56px;
-    height: 56px;
-    border-radius: 14px;
-}
-
-.brand-auth .brand-teks strong {
-    font-size: 25px;
-}
-
-.brand-auth .brand-teks small {
-    font-size: 9.5px;
-    letter-spacing: 0.1em;
+    width: 276px;
+    max-width: 100%;
+    padding: 12px 16px 13px;
+    border-radius: 18px;
 }
 
 .auth-side-tengah {
@@ -277,36 +252,14 @@ body.halaman-auth {
     flex-direction: column;
     align-items: center;
     text-align: center;
-    margin-bottom: 30px;
+    margin-bottom: 28px;
 }
 
 .brand-mobile .brand-logo {
-    width: 82px;
-    height: 82px;
-    border-radius: 22px;
-    margin-bottom: 14px;
-}
-
-.brand-mobile .brand-logo svg {
-    width: 48px;
-    height: 48px;
-}
-
-.brand-mobile strong {
-    font-size: 33px;
-    font-weight: 800;
-    letter-spacing: 0.01em;
-    line-height: 1.1;
-    color: #fff;
-}
-
-.brand-mobile small {
-    margin-top: 8px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.09em;
-    color: var(--accent);
-    text-transform: uppercase;
+    width: 238px;
+    max-width: 100%;
+    padding: 11px 15px 12px;
+    border-radius: 16px;
 }
 
 .judul-auth {
@@ -641,26 +594,16 @@ textarea.kontrol {
 }
 
 .brand-side {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    padding: 0 6px;
+    display: block;
+    padding: 0 2px;
     color: inherit;
 }
 
 .brand-side .brand-logo {
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
-}
-
-.brand-side .brand-teks strong {
-    font-size: 18px;
-}
-
-.brand-side .brand-teks small {
-    font-size: 6.8px;
-    letter-spacing: 0.08em;
+    display: flex;
+    width: 100%;
+    padding: 8px 10px 9px;
+    border-radius: 13px;
 }
 
 .sidebar-label {

@@ -4,17 +4,18 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('judul', 'PROJEKTA') | PROJEKTA</title>
-    <link rel="stylesheet" href="{{ asset('css/projekta.css') }}?v=3">
-    <script src="{{ asset('js/projekta.js') }}?v=3" defer></script>
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
+    <link rel="icon" type="image/png" href="{{ asset('images/logo-projekta-ikon.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/logo-projekta-ikon.png') }}">
+    <link rel="stylesheet" href="{{ asset('css/projekta.css') }}?v=4">
+    <script src="{{ asset('js/projekta.js') }}?v=4" defer></script>
 </head>
 <body class="halaman-auth">
 <div class="auth">
     <aside class="auth-side">
-        <a href="{{ route('pilih.peran') }}" class="brand-auth">
-            <span class="brand-logo"><x-ikon nama="excavator" :ukuran="34"/></span>
-            <span class="brand-teks">
-                <strong>PROJEKTA</strong>
-                <small>SISTEM MANAJEMEN PERUSAHAAN</small>
+        <a href="{{ route('pilih.peran') }}" class="brand-auth" aria-label="PROJEKTA — Manajemen Proyek &amp; Aset">
+            <span class="brand-logo">
+                <img src="{{ asset('images/logo-projekta.png') }}" alt="Logo PROJEKTA — Manajemen Proyek &amp; Aset">
             </span>
         </a>
 
@@ -26,7 +27,7 @@
 
         <div class="auth-side-kaki">
             <span>@yield('sisi_label', 'PELANGGAN / ADMIN')</span>
-            <span>SISTEM MANAJEMEN PERUSAHAAN</span>
+            <span>MANAJEMEN PROYEK &amp; ASET</span>
         </div>
     </aside>
 
@@ -44,9 +45,9 @@
 
         <div class="auth-isi @yield('kelas_isi')">
             <div class="brand-mobile">
-                <span class="brand-logo"><x-ikon nama="excavator" :ukuran="48"/></span>
-                <strong>PROJEKTA</strong>
-                <small>SISTEM MANAJEMEN PERUSAHAAN</small>
+                <span class="brand-logo">
+                    <img src="{{ asset('images/logo-projekta.png') }}" alt="Logo PROJEKTA — Manajemen Proyek &amp; Aset">
+                </span>
             </div>
 
             @if (session('error'))
