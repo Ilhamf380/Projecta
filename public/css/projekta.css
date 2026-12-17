@@ -137,18 +137,6 @@ body.halaman-auth {
     padding: 30px 0;
 }
 
-.auth-side-ikon {
-    width: 64px;
-    height: 64px;
-    border-radius: 15px;
-    background: #111d33;
-    color: var(--accent);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 26px;
-}
-
 .auth-side-tengah h2 {
     font-size: 35px;
     line-height: 1.16;

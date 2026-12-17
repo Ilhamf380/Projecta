@@ -7,7 +7,7 @@
     <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
     <link rel="icon" type="image/png" href="{{ asset('images/logo-projekta-ikon.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('images/logo-projekta-ikon.png') }}">
-    <link rel="stylesheet" href="{{ asset('css/projekta.css') }}?v=5">
+    <link rel="stylesheet" href="{{ asset('css/projekta.css') }}?v=6">
     <script src="{{ asset('js/projekta.js') }}?v=5" defer></script>
 </head>
 <body class="halaman-auth">
@@ -20,7 +20,6 @@
         </a>
 
         <div class="auth-side-tengah">
-            <div class="auth-side-ikon"><x-ikon nama="excavator" :ukuran="32"/></div>
             <h2>@yield('sisi_judul', 'Akses layanan dan akun pelanggan.')</h2>
             <span class="auth-garis"></span>
         </div>

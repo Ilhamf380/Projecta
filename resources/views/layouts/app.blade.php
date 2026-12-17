@@ -11,7 +11,7 @@
     <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
     <link rel="icon" type="image/png" href="{{ asset('images/logo-projekta-ikon.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('images/logo-projekta-ikon.png') }}">
-    <link rel="stylesheet" href="{{ asset('css/projekta.css') }}?v=5">
+    <link rel="stylesheet" href="{{ asset('css/projekta.css') }}?v=6">
     <script src="{{ asset('js/projekta.js') }}?v=5" defer></script>
 </head>
 <body class="halaman-app {{ $adalahAdmin ? 'peran-admin' : 'peran-pelanggan' }} @yield('kelas_body')">
