@@ -12,6 +12,9 @@ use Illuminate\Support\Str;
 
 class MasukController extends Controller
 {
+    private const BATAS_PERCOBAAN = 3;
+    private const DETIK_TUNGGU = 60;
+
     public function formPelanggan()
     {
         if (session('pelanggan_id')) {
@@ -33,8 +36,10 @@ class MasukController extends Controller
         ]);
 
         $key = 'pelanggan|' . Str::lower($data['email']) . '|' . $request->ip();
-        if (RateLimiter::tooManyAttempts($key, 5)) {
-            $detik = RateLimiter::availableIn($key);
+        $keyKunci = $key . '|kunci';
+
+        if (RateLimiter::tooManyAttempts($keyKunci, 1)) {
+            $detik = RateLimiter::availableIn($keyKunci);
 
             return back()->withErrors(['email' => "Terlalu banyak percobaan gagal. Coba lagi dalam {$detik} detik."])->onlyInput('email');
         }
@@ -42,6 +47,7 @@ class MasukController extends Controller
         $pelanggan = Pelanggan::where('email', $data['email'])->first();
         if ($pelanggan && Hash::check($data['password'], $pelanggan->password)) {
             RateLimiter::clear($key);
+            RateLimiter::clear($keyKunci);
             $request->session()->regenerate();
             session()->forget('admin_id');
             session([
@@ -52,7 +58,13 @@ class MasukController extends Controller
             return redirect()->route('pelanggan.beranda')->with('sukses', 'Selamat datang, ' . $pelanggan->nama_lengkap . '.');
         }
 
-        RateLimiter::hit($key, 300);
+        $percobaan = RateLimiter::hit($key, self::DETIK_TUNGGU);
+        if ($percobaan >= self::BATAS_PERCOBAAN) {
+            RateLimiter::hit($keyKunci, self::DETIK_TUNGGU);
+            RateLimiter::clear($key);
+
+            return back()->withErrors(['email' => 'Terlalu banyak percobaan gagal. Coba lagi dalam ' . self::DETIK_TUNGGU . ' detik.'])->onlyInput('email');
+        }
 
         return back()->withErrors(['email' => 'Email atau kata sandi salah.'])->onlyInput('email');
     }
@@ -78,8 +90,10 @@ class MasukController extends Controller
         ]);
 
         $key = 'admin|' . Str::lower($data['email']) . '|' . $request->ip();
-        if (RateLimiter::tooManyAttempts($key, 5)) {
-            $detik = RateLimiter::availableIn($key);
+        $keyKunci = $key . '|kunci';
+
+        if (RateLimiter::tooManyAttempts($keyKunci, 1)) {
+            $detik = RateLimiter::availableIn($keyKunci);
 
             return back()->withErrors(['email' => "Terlalu banyak percobaan gagal. Coba lagi dalam {$detik} detik."])->onlyInput('email');
         }
@@ -93,6 +107,7 @@ class MasukController extends Controller
             }
 
             RateLimiter::clear($key);
+            RateLimiter::clear($keyKunci);
             $request->session()->regenerate();
             session()->forget('pelanggan_id');
             session([
@@ -103,7 +118,13 @@ class MasukController extends Controller
             return redirect()->route('admin.beranda')->with('sukses', 'Selamat datang, ' . $admin->nama_lengkap . '.');
         }
 
-        RateLimiter::hit($key, 300);
+        $percobaan = RateLimiter::hit($key, self::DETIK_TUNGGU);
+        if ($percobaan >= self::BATAS_PERCOBAAN) {
+            RateLimiter::hit($keyKunci, self::DETIK_TUNGGU);
+            RateLimiter::clear($key);
+
+            return back()->withErrors(['email' => 'Terlalu banyak percobaan gagal. Coba lagi dalam ' . self::DETIK_TUNGGU . ' detik.'])->onlyInput('email');
+        }
 
         return back()->withErrors(['email' => 'Email kantor atau kata sandi salah.'])->onlyInput('email');
     }

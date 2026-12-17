@@ -8,7 +8,7 @@
     <link rel="icon" type="image/png" href="{{ asset('images/logo-projekta-ikon.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('images/logo-projekta-ikon.png') }}">
     <link rel="stylesheet" href="{{ asset('css/projekta.css') }}?v=6">
-    <script src="{{ asset('js/projekta.js') }}?v=5" defer></script>
+    <script src="{{ asset('js/projekta.js') }}?v=6" defer></script>
 </head>
 <body class="halaman-auth">
 <div class="auth">

@@ -18,6 +18,43 @@
         });
     });
 
+    // Hitung mundur masa tunggu setelah batas percobaan login tercapai
+    document.querySelectorAll('.pesan-salah').forEach(function (pesan) {
+        var cocok = pesan.textContent.match(/Coba lagi dalam (\d+) detik/i);
+        if (!cocok) return;
+
+        var sisa = parseInt(cocok[1], 10);
+        var form = pesan.closest('form');
+        var tombol = form ? form.querySelector('button[type="submit"]') : null;
+        var email = form ? form.querySelector('input[name="email"]') : null;
+        var sandi = form ? form.querySelector('input[name="password"]') : null;
+
+        function aturForm(aktif) {
+            if (tombol) tombol.disabled = aktif;
+            if (email) email.readOnly = aktif;
+            if (sandi) sandi.readOnly = aktif;
+        }
+
+        function perbarui() {
+            if (sisa > 0) {
+                pesan.textContent = 'Terlalu banyak percobaan gagal. Coba lagi dalam ' + sisa + ' detik.';
+                aturForm(true);
+                sisa--;
+                return true;
+            }
+
+            pesan.textContent = 'Masa tunggu selesai. Silakan coba masuk lagi.';
+            aturForm(false);
+            return false;
+        }
+
+        if (perbarui()) {
+            var timer = setInterval(function () {
+                if (!perbarui()) clearInterval(timer);
+            }, 1000);
+        }
+    });
+
     // Tampilkan nama berkas setelah memilih foto KTP
     document.querySelectorAll('[data-unggah]').forEach(function (kotak) {
         var input = kotak.querySelector('input[type="file"]');
