@@ -11,15 +11,15 @@
     <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
     <link rel="icon" type="image/png" href="{{ asset('images/logo-projekta-ikon.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('images/logo-projekta-ikon.png') }}">
-    <link rel="stylesheet" href="{{ asset('css/projekta.css') }}?v=6">
-    <script src="{{ asset('js/projekta.js') }}?v=6" defer></script>
+    <link rel="stylesheet" href="{{ asset('css/projekta.css') }}?v=7">
+    <script src="{{ asset('js/projekta.js') }}?v=7" defer></script>
 </head>
 <body class="halaman-app {{ $adalahAdmin ? 'peran-admin' : 'peran-pelanggan' }} @yield('kelas_body')">
 <div class="shell">
     <aside class="sidebar">
-        <a href="{{ $adalahAdmin ? route('admin.beranda') : route('pelanggan.beranda') }}" class="brand-side" aria-label="PROJEKTA â€” Manajemen Proyek &amp; Aset">
+        <a href="{{ $adalahAdmin ? route('admin.beranda') : route('pelanggan.beranda') }}" class="brand-side" aria-label="PROJEKTA — Manajemen Proyek &amp; Aset">
             <span class="brand-logo">
-                <img src="{{ asset('images/logo-projekta.png') }}" alt="Logo PROJEKTA â€” Manajemen Proyek &amp; Aset">
+                <img src="{{ asset('images/logo-projekta.png') }}" alt="Logo PROJEKTA — Manajemen Proyek &amp; Aset">
             </span>
         </a>
 
@@ -31,8 +31,14 @@
                     <x-ikon nama="home" :ukuran="19"/> <span>Beranda</span>
                 </a>
             @else
-                <a href="{{ route('pelanggan.beranda') }}" class="nav-item {{ request()->routeIs('pelanggan.beranda') ? 'aktif' : '' }}">
+                <a href="{{ route('pelanggan.beranda') }}" class="nav-item {{ request()->routeIs('pelanggan.beranda', 'pesanan.form') ? 'aktif' : '' }}">
                     <x-ikon nama="home" :ukuran="19"/> <span>Beranda</span>
+                </a>
+                <a href="{{ route('pesanan.index') }}" class="nav-item {{ request()->routeIs('pesanan.index', 'pesanan.detail') ? 'aktif' : '' }}">
+                    <x-ikon nama="file" :ukuran="19"/> <span>Pesanan Saya</span>
+                </a>
+                <a href="{{ route('riwayat') }}" class="nav-item {{ request()->routeIs('riwayat') ? 'aktif' : '' }}">
+                    <x-ikon nama="history" :ukuran="19"/> <span>Riwayat</span>
                 </a>
             @endif
         </nav>
@@ -86,14 +92,20 @@
     </div>
 </div>
 
-<nav class="bottom-nav" style="grid-template-columns: 1fr">
+<nav class="bottom-nav" style="grid-template-columns: {{ $adalahAdmin ? '1fr' : 'repeat(3, 1fr)' }}">
     @if ($adalahAdmin)
         <a href="{{ route('admin.beranda') }}" class="{{ request()->routeIs('admin.beranda') ? 'aktif' : '' }}">
             <x-ikon nama="home" :ukuran="22"/><span>Beranda</span>
         </a>
     @else
-        <a href="{{ route('pelanggan.beranda') }}" class="{{ request()->routeIs('pelanggan.beranda') ? 'aktif' : '' }}">
+        <a href="{{ route('pelanggan.beranda') }}" class="{{ request()->routeIs('pelanggan.beranda', 'pesanan.form') ? 'aktif' : '' }}">
             <x-ikon nama="home" :ukuran="22"/><span>Beranda</span>
+        </a>
+        <a href="{{ route('pesanan.index') }}" class="{{ request()->routeIs('pesanan.index', 'pesanan.detail') ? 'aktif' : '' }}">
+            <x-ikon nama="file" :ukuran="22"/><span>Pesanan</span>
+        </a>
+        <a href="{{ route('riwayat') }}" class="{{ request()->routeIs('riwayat') ? 'aktif' : '' }}">
+            <x-ikon nama="history" :ukuran="22"/><span>Riwayat</span>
         </a>
     @endif
 </nav>

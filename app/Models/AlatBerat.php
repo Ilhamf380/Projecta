@@ -21,4 +21,9 @@ class AlatBerat extends Model
     {
         return $this->stok > 0;
     }
+
+    public function bisaDipesan(): bool
+    {
+        return $this->tersedia() && $this->status_ketersediaan === 'Tersedia';
+    }
 }

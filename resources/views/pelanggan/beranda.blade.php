@@ -46,8 +46,11 @@
                     </div>
 
                     <div class="kartu-aksi">
-                        <span class="tombol tombol-kuning nonaktif"
-                              title="Fitur pemesanan akan tersedia pada tahap berikutnya">Pesan</span>
+                        @if ($a->bisaDipesan())
+                            <a href="{{ route('pesanan.form', $a) }}" class="tombol tombol-kuning">Pesan</a>
+                        @else
+                            <span class="tombol tombol-kuning nonaktif" title="Alat sedang tidak tersedia">Pesan</span>
+                        @endif
                     </div>
                 </article>
             @endforeach

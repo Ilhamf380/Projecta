@@ -29,8 +29,8 @@ class DashboardController extends Controller
         // Tahapan pengembangan aplikasi (sesuai rencana kerja).
         $tahapan = [
             ['nama' => 'Database, registrasi, login, dan e-katalog', 'status' => 'Selesai'],
-            ['nama' => 'Pemesanan (booking) dan riwayat pesanan', 'status' => 'Berikutnya'],
-            ['nama' => 'Persetujuan pesanan (ACC/Tolak) dan kode QR', 'status' => 'Rencana'],
+            ['nama' => 'Pemesanan (booking) dan riwayat pesanan', 'status' => 'Selesai'],
+            ['nama' => 'Persetujuan pesanan (ACC/Tolak) dan kode QR', 'status' => 'Berikutnya'],
             ['nama' => 'Ulasan dan rating', 'status' => 'Rencana'],
             ['nama' => 'Pengujian fitur (white box & black box)', 'status' => 'Rencana'],
         ];

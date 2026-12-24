@@ -6,6 +6,7 @@ use App\Http\Controllers\Auth\LupaSandiController;
 use App\Http\Controllers\Auth\MasukController;
 use App\Http\Controllers\Auth\PilihPeranController;
 use App\Http\Controllers\KatalogController;
+use App\Http\Controllers\PesananController;
 use App\Http\Middleware\AdminAuth;
 use App\Http\Middleware\PelangganAuth;
 use Illuminate\Support\Facades\Route;
@@ -47,6 +48,14 @@ Route::post('/reset-sandi/{token}', [LupaSandiController::class, 'reset'])->name
 // ---------- Pelanggan (perlu login) ----------
 Route::middleware([PelangganAuth::class])->group(function () {
     Route::get('/beranda', [KatalogController::class, 'index'])->name('pelanggan.beranda');
+
+    // Tahap 2 — pemesanan (booking) dan riwayat pesanan
+    Route::get('/pesan/{alat}', [PesananController::class, 'form'])->name('pesanan.form');
+    Route::post('/pesanan', [PesananController::class, 'store'])->name('pesanan.store');
+    Route::get('/pesanan', [PesananController::class, 'index'])->name('pesanan.index');
+    Route::get('/pesanan/{pesanan}', [PesananController::class, 'detail'])->name('pesanan.detail');
+    Route::get('/pesanan/{pesanan}/ktp', [PesananController::class, 'ktp'])->name('pesanan.ktp');
+    Route::get('/riwayat', [PesananController::class, 'riwayat'])->name('riwayat');
 });
 
 // ---------- Admin (perlu login dan sudah diverifikasi) ----------
