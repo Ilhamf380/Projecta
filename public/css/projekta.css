@@ -2896,3 +2896,85 @@ textarea.kontrol {
         overflow: visible;
     }
 }
+
+/* ============================================================
+   ADMIN — tabel kelola pesanan (7 kolom)
+   ============================================================ */
+
+.tabel-admin .tabel-kepala,
+.tabel-admin .baris-pesanan {
+    grid-template-columns: 0.85fr 1.15fr 1.1fr 0.95fr 1.15fr 0.9fr 1.5fr;
+    gap: 10px;
+    padding: 14px 18px;
+    font-size: 13px;
+}
+
+.tabel-admin .sel-aksi {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.tabel-admin .sel-aksi form {
+    display: inline;
+}
+
+.tabel-admin .sel-admin-isi {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    min-width: 0;
+}
+
+.tabel-admin .tautan-bukti {
+    font-size: 12px;
+    font-weight: 600;
+    color: #93b4e8;
+}
+
+.tabel-admin .tautan-bukti:hover {
+    color: #bcd3f7;
+}
+
+.tabel-admin .tanggal-bayar {
+    margin: 0;
+    font-size: 11px;
+}
+
+.tabel-admin .label-admin {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    .tabel-admin .baris-pesanan {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    .tabel-admin .baris-pesanan > div {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 4px 10px;
+    }
+
+    .tabel-admin .label-admin {
+        display: inline;
+        font-size: 12px;
+        color: #93a4bf;
+        font-weight: 500;
+    }
+
+    .tabel-admin .sel-aksi {
+        justify-content: flex-start !important;
+        margin-top: 6px;
+        padding-top: 10px;
+        border-top: 1px solid var(--line-soft);
+    }
+}

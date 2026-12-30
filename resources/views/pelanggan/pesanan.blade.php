@@ -9,8 +9,8 @@
 
     @if ($pesanan->isEmpty())
         <div class="panel kosong">
-            <strong>Belum ada pesanan</strong>
-            Pilih alat berat di katalog, lalu kirim formulir pemesanan. Pesanan Anda akan tampil di sini.
+            <strong>Belum ada pesanan aktif</strong>
+            Pilih alat berat di katalog, lalu kirim formulir pemesanan. Pesanan yang sudah selesai dapat dilihat di menu Riwayat.
             <div style="margin-top:16px">
                 <a href="{{ route('pelanggan.beranda') }}" class="tombol tombol-kuning">Lihat katalog</a>
             </div>

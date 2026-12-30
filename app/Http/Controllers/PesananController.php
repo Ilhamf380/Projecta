@@ -98,8 +98,10 @@ class PesananController extends Controller
 
     public function index()
     {
+        // Pesanan yang sudah selesai hanya ditampilkan di halaman Riwayat.
         $pesanan = Pemesanan::with('alat')
             ->where('pelanggan_id', session('pelanggan_id'))
+            ->where('status_pesanan', '!=', Pemesanan::SELESAI)
             ->latest('id')
             ->get();
 

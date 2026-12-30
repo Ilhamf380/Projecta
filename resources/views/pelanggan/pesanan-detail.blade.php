@@ -95,5 +95,85 @@
                 </div>
             @endif
         </section>
+
+        @if ($pesanan->status_pesanan === \App\Models\Pemesanan::DISETUJUI)
+            @php
+                $lencanaBayar = match ($pesanan->status_pembayaran) {
+                    \App\Models\Pemesanan::BAYAR_LUNAS => 'lencana-selesai',
+                    \App\Models\Pemesanan::BAYAR_GAGAL => 'lencana-ditolak',
+                    default => 'lencana-menunggu',
+                };
+                $labelBayar = match ($pesanan->status_pembayaran) {
+                    \App\Models\Pemesanan::BAYAR_BELUM => 'Belum dibayar',
+                    \App\Models\Pemesanan::BAYAR_MENUNGGU => 'Menunggu verifikasi',
+                    \App\Models\Pemesanan::BAYAR_LUNAS => 'Dibayar',
+                    \App\Models\Pemesanan::BAYAR_GAGAL => 'Gagal',
+                    default => $pesanan->status_pembayaran,
+                };
+            @endphp
+            <section class="panel panel-isi">
+                <h2>Pembayaran</h2>
+                <p class="sub">Status pembayaran: <span class="lencana {{ $lencanaBayar }}">{{ $labelBayar }}</span></p>
+
+                @if ($pesanan->status_pembayaran === \App\Models\Pemesanan::BAYAR_LUNAS)
+                    <div class="info-kotak">
+                        <x-ikon nama="check" :ukuran="18"/>
+                        <span>Pembayaran sebesar {{ \App\Support\Format::rupiah($pesanan->total_harga) }} sudah diterima. Terima kasih.</span>
+                    </div>
+                @else
+                    <p class="sub">
+                        Bayar total {{ \App\Support\Format::rupiah($pesanan->total_harga) }} dengan kode QR Midtrans,
+                        atau unggah bukti transfer manual.
+                    </p>
+
+                    @if ($pesanan->status_pembayaran === \App\Models\Pemesanan::BAYAR_MENUNGGU && $pesanan->bukti_pembayaran)
+                        <div class="info-kotak">
+                            <x-ikon nama="clock" :ukuran="18"/>
+                            <span>Bukti pembayaran sedang menunggu verifikasi admin.</span>
+                        </div>
+                    @endif
+
+                    <a href="{{ route('pembayaran.buat', $pesanan) }}" class="tombol tombol-kuning" style="display:inline-flex;justify-content:center;min-height:44px;margin-bottom:16px">
+                        Bayar dengan QR Code
+                    </a>
+
+                    <form action="{{ route('pembayaran.bukti', $pesanan) }}" method="POST" enctype="multipart/form-data">
+                        @csrf
+                        <div class="form-grup">
+                            <label>Atau unggah bukti transfer manual (foto)</label>
+                            <input type="file" name="bukti" accept="image/*" class="kontrol" required>
+                        </div>
+                        <button type="submit" class="tombol">Kirim Bukti Pembayaran</button>
+                    </form>
+                @endif
+            </section>
+        @endif
+
+        @if ($pesanan->status_pesanan === \App\Models\Pemesanan::SELESAI && !$pesanan->ulasan)
+            <section class="panel panel-isi">
+                <h2>Ulasan &amp; Rating</h2>
+                <p class="sub">Berikan ulasan untuk pesanan ini.</p>
+                <form action="{{ route('ulasan.store') }}" method="POST">
+                    @csrf
+                    <input type="hidden" name="pemesanan_id" value="{{ $pesanan->id }}">
+                    <div class="form-grup">
+                        <label>Rating (1-5 bintang)</label>
+                        <select name="rating" class="kontrol" required>
+                            <option value="5">5 bintang</option>
+                            <option value="4">4 bintang</option>
+                            <option value="3">3 bintang</option>
+                            <option value="2">2 bintang</option>
+                            <option value="1">1 bintang</option>
+                        </select>
+                    </div>
+                    <div class="form-grup">
+                        <label>Ulasan</label>
+                        <textarea name="ulasan" class="kontrol" rows="3" placeholder="Tulis pengalaman Anda..."></textarea>
+                    </div>
+                    <button type="submit" class="tombol tombol-kuning">Kirim Ulasan</button>
+                </form>
+            </section>
+        @endif
+
     </div>
 @endsection

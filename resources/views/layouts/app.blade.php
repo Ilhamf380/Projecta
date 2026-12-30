@@ -30,6 +30,12 @@
                 <a href="{{ route('admin.beranda') }}" class="nav-item {{ request()->routeIs('admin.beranda') ? 'aktif' : '' }}">
                     <x-ikon nama="home" :ukuran="19"/> <span>Beranda</span>
                 </a>
+                <a href="{{ route('admin.pesanan.index') }}" class="nav-item {{ request()->routeIs('admin.pesanan.index') ? 'aktif' : '' }}">
+                    <x-ikon nama="file" :ukuran="19"/> <span>Kelola Pesanan</span>
+                </a>
+                <a href="{{ route('admin.alat.index') }}" class="nav-item {{ request()->routeIs('admin.alat.index') ? 'aktif' : '' }}">
+                    <x-ikon nama="box" :ukuran="19"/> <span>Kelola Alat</span>
+                </a>
             @else
                 <a href="{{ route('pelanggan.beranda') }}" class="nav-item {{ request()->routeIs('pelanggan.beranda', 'pesanan.form') ? 'aktif' : '' }}">
                     <x-ikon nama="home" :ukuran="19"/> <span>Beranda</span>
@@ -92,10 +98,16 @@
     </div>
 </div>
 
-<nav class="bottom-nav" style="grid-template-columns: {{ $adalahAdmin ? '1fr' : 'repeat(3, 1fr)' }}">
+<nav class="bottom-nav" style="grid-template-columns: repeat(3, 1fr)">
     @if ($adalahAdmin)
         <a href="{{ route('admin.beranda') }}" class="{{ request()->routeIs('admin.beranda') ? 'aktif' : '' }}">
             <x-ikon nama="home" :ukuran="22"/><span>Beranda</span>
+        </a>
+        <a href="{{ route('admin.pesanan.index') }}" class="{{ request()->routeIs('admin.pesanan.*') ? 'aktif' : '' }}">
+            <x-ikon nama="file" :ukuran="22"/><span>Pesanan</span>
+        </a>
+        <a href="{{ route('admin.alat.index') }}" class="{{ request()->routeIs('admin.alat.*') ? 'aktif' : '' }}">
+            <x-ikon nama="box" :ukuran="22"/><span>Alat</span>
         </a>
     @else
         <a href="{{ route('pelanggan.beranda') }}" class="{{ request()->routeIs('pelanggan.beranda', 'pesanan.form') ? 'aktif' : '' }}">
